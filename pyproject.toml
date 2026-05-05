@@ -1,0 +1,77 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "trustmark"
+version = "0.9.0"
+description = "Trustmark Certified — open standard for aggregate AI agent trust scoring"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Elephant Accountability LLC", email = "hello@eaccountability.org" },
+]
+keywords = [
+    "ai", "agent", "trust", "security", "benchmark",
+    "trustmark", "owasp", "nist", "iso42001", "soc2",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "typer>=0.9.0",
+]
+
+[project.optional-dependencies]
+httpx = ["httpx>=0.24.0"]
+yaml = ["pyyaml>=6.0"]
+all = [
+    "httpx>=0.24.0",
+    "pyyaml>=6.0",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21",
+    "pytest-cov>=4.0",
+    "mypy>=1.0",
+    "ruff>=0.1.0",
+]
+
+[project.urls]
+Homepage = "https://eaccountability.org/trustmark"
+Repository = "https://github.com/elephant-accountability/trustmark-python"
+"Bug Tracker" = "https://github.com/elephant-accountability/trustmark-python/issues"
+Changelog = "https://github.com/elephant-accountability/trustmark-python/blob/main/CHANGELOG.md"
+Specification = "https://eaccountability.org/trustmark/spec/v0.9"
+
+[project.scripts]
+trustmark = "trustmark.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["trustmark"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
+asyncio_mode = "auto"
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
